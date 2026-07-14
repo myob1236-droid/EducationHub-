@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Year 13 Study Tools</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+
+    <button class="menu-toggle" onclick="toggleMenu()">
+        ☰
+    </button>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="index.html" onclick="toggleMenu()">Home</a>
+        <a href="subjects.html" onclick="toggleMenu()">Subjects</a>
+        <a href="studytools.html" onclick="toggleMenu()">Study Tools</a>
+        <a href="community.html" onclick="toggleMenu()">Community</a>
+        <a href="about.html" onclick="toggleMenu()">About Us</a>
+
+    </div>
+
+</nav>
+<header>
+    <h1>📚 Year 13 Study Tools</h1>
+    <p>Past Papers • Textbooks • Exam Preparation</p>
+</header>
+
+<div class="tool-section">
+
+    <h2>📄 Past Exam Papers</h2>
+
+    <div class="card-grid">
+
+        <a class="study-card" href="maths-papers.html">
+           <h3>🟢 Mathematics </h3>
+           <p>Vectors & Trignometry </p>
+        </a>
+
+        <a class="study-card" href="english-paper.html">
+            <h3>🔴 English</h3>
+            <p>Essays & Comprehension</p>
+        </a>
+
+        <a class="study-card" href="physics-papers.html">
+            <h3>🔵 Physics</h3>
+            <p>Mechanics & Mangetic Field</p>
+        </a>
+
+        <a class="study-card" href="computer-paper.html">
+            <h3>🟠 Computer Studies</h3>
+            <p>Programming & Systems</p>
+        </a>
+
+        <a class="study-card" href="td-paper.html">
+            <h3>⚫ Technical Drawing</h3>
+            <p>Orthographic & Isometric</p>
+        </a>
+
+    </div>
+</div>
+
+<!-- MATHS PAPERS -->
+<div id="mathsPapers" class="tool-section" style="display:none;">
+    <h2>📘 Mathematics Past Papers</h2>
+
+    <div class="card">
+        <h3>Paper 1</h3>
+        <iframe src="pdfs/maths-paper1.pdf" width="100%" height="500px"></iframe>
+    </div>
+
+    <div class="card">
+        <h3>Paper 2</h3>
+        <iframe src="pdfs/maths-paper2.pdf" width="100%" height="500px"></iframe>
+    </div>
+
+    <div class="card">
+        <h3>Paper 3</h3>
+        <iframe src="pdfs/maths-paper3.pdf" width="100%" height="500px"></iframe>
+    </div>
+</div>
+
+<!-- TIMER -->
+<div class="card" style="max-width:600px; margin:80px auto 0; text-align:center; transform: translateX(50px);">
+    <h2 class="timer-title">⏳ Study Timer</h2>
+	
+
+    <div id="timerDisplay" style="font-size:70px; font-weight:700; margin:2 0px 0;">
+        25:00
+    </div>
+
+    <button onclick="setTime(25)">25 Min</button>
+    <button onclick="setTime(50)">50 Min</button>
+    <button onclick="setTime(60)">60 Min</button>
+
+    <br><br>
+
+    <button onclick="startTimer()">▶ Start</button>
+    <button onclick="pauseTimer()">⏸ Pause</button>
+    <button onclick="resetTimer()">🔄 Reset</button>
+</div>
+
+<!-- QUIZ SECTION -->
+<div class="tool-section">
+    <h2 class="timer-title"> Subject Quizzes</h2>
+
+    <div class="card-grid">
+        <a class="study-card" href="maths-quiz.html">
+            <h3> Mathematics Quiz</h3>
+            <p>5 MCQ Questions</p>
+        </a>
+
+        <a class="study-card" href="english-quiz.html">
+            <h3> English Quiz</h3>
+            <p>5 MCQ Questions</p>
+        </a>
+
+        <a class="study-card" href="physics-quiz.html">
+            <h3> Physics Quiz</h3>
+            <p>5 MCQ Questions</p>
+        </a>
+
+        <a class="study-card" href="computer-quiz.html">
+            <h3> Computer Studies Quiz</h3>
+            <p>5 MCQ Questions</p>
+        </a>
+
+        <a class="study-card" href="td-quiz.html">
+            <h3> Technical Drawing Quiz</h3>
+            <p>5 MCQ Questions</p>
+        </a>
+    </div>
+</div>
+
+<!-- FLASHCARDS -->
+<section class="flashcards">
+
+     <h2 class="timer-title">Year 13 Study Flashcards</h2>
+
+    <div class="subject-tabs">
+        <button class="tab active" onclick="changeSubject('maths', event)">Maths</button>
+        <button class="tab" onclick="changeSubject('english', event)">English</button>
+        <button class="tab" onclick="changeSubject('physics', event)">Physics</button>
+        <button class="tab" onclick="changeSubject('td', event)">Technical Drawing</button>
+        <button class="tab" onclick="changeSubject('cs', event)">Computer Studies</button>
+    </div>
+
+    <div class="flashcard-container">
+
+        <div class="flashcard" id="flashcard" onclick="flipCard()">
+            <div class="inner">
+                <div class="front" id="question">Loading...</div>
+                <div class="back" id="answer">Loading...</div>
+            </div>
+        </div>
+
+        <div class="flashcard-controls">
+            <button onclick="prevCard()">⬅ Previous</button>
+            <span id="progress">Card 1 of 10</span>
+            <button onclick="nextCard()">Next ➡</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- STUDY PLANNER -->
+<div class="card">
+    <h2>📅 Study Planner</h2>
+
+    <input type="text" id="taskInput" placeholder="Enter a study task...">
+    <button onclick="addTask()">Add Task</button>
+
+    <ul id="taskList"></ul>
+</div>
+
+<!-- STUDY TIPS -->
+<div class="tool-section">
+    <h2>💡 Study Tips for Year 13 Exams</h2>
+
+    <ul>
+        <li>Do past papers under timed conditions</li>
+        <li>Focus on weak topics first</li>
+        <li>Study in short 30–45 min sessions</li>
+        <li>Use active recall instead of rereading notes</li>
+        <li>Mark your answers using marking guides</li>
+        <li>Revise daily, not last minute</li>
+    </ul>
+</div>
+<!-- VIDEO -->
+
+
+<h2>Studying Tips</h2>
+
+<div class="card">
+    <iframe
+        width="100%"
+        height="315"
+        src="https://www.youtube.com/embed/v=njFFncLsX2w"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+</div>
+
+<button id="topBtn" onclick="topFunction()">↑</button>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+function showMaths() {
+    document.getElementById("mathsPapers").style.display = "block";
+}
+
+/* BACK TO TOP */
+let topBtn = document.getElementById("topBtn");
+
+window.onscroll = function () {
+    if (document.documentElement.scrollTop > 100) {
+        topBtn.style.display = "block";
+    } else {
+        topBtn.style.display = "none";
+    }
+};
+
+function topFunction() {
+    document.documentElement.scrollTop = 0;
+}
+
+/* FLASHCARDS */
+const flashcards = {
+
+maths: [
+{q:"What is differentiation?",a:"Finding the rate of change of a function."},
+{q:"What is integration?",a:"Finding area under a curve."},
+{q:"What is a vector?",a:"A quantity with magnitude and direction."},
+{q:"What is a matrix?",a:"A rectangular arrangement of numbers."},
+{q:"What is probability?",a:"Likelihood of an event occurring."},
+{q:"What is a function?",a:"A relation with one output per input."},
+{q:"What is a logarithm?",a:"The inverse of exponentiation."},
+{q:"What is trigonometry?",a:"Study of triangles and angles."},
+{q:"What is a sequence?",a:"An ordered list of numbers."},
+{q:"What is a tangent?",a:"A line touching a curve once."}
+],
+
+english: [
+{q:"What is a metaphor?",a:"A comparison without like or as."},
+{q:"What is a simile?",a:"A comparison using like or as."},
+{q:"What is alliteration?",a:"Repeated starting sounds."},
+{q:"What is personification?",a:"Giving human traits to objects."},
+{q:"What is tone?",a:"Author's attitude."},
+{q:"What is symbolism?",a:"Objects representing ideas."},
+{q:"What is irony?",a:"Expectation differs from reality."},
+{q:"What is a theme?",a:"Central idea of a text."},
+{q:"What is persuasive writing?",a:"Writing to convince readers."},
+{q:"What is a thesis statement?",a:"Main argument of an essay."}
+],
+
+physics: [
+{q:"Newton's Second Law?",a:"F = ma"},
+{q:"Unit of force?",a:"Newton (N)"},
+{q:"Unit of current?",a:"Ampere (A)"},
+{q:"What is velocity?",a:"Displacement per unit time."},
+{q:"What is acceleration?",a:"Rate of change of velocity."},
+{q:"What is momentum?",a:"Mass × velocity."},
+{q:"Formula for pressure?",a:"Force ÷ Area"},
+{q:"Formula for power?",a:"Work ÷ Time"},
+{q:"Formula for kinetic energy?",a:"½mv²"},
+{q:"What is gravity?",a:"Attraction between masses."}
+],
+
+td: [
+{q:"What is CAD?",a:"Computer Aided Design."},
+{q:"What is orthographic projection?",a:"2D views of a 3D object."},
+{q:"What is an isometric drawing?",a:"A 3D representation."},
+{q:"What is scale?",a:"Ratio between drawing and actual size."},
+{q:"What is dimensioning?",a:"Adding measurements."},
+{q:"What is an elevation?",a:"Front or side view."},
+{q:"What is a plan?",a:"Top view."},
+{q:"What is a section view?",a:"Shows internal details."},
+{q:"What is line weight?",a:"Thickness of lines."},
+{q:"What is projection?",a:"Representing 3D objects in 2D."}
+],
+
+cs: [
+{q:"What is a loop?",a:"Repeats instructions."},
+{q:"What is a variable?",a:"Stores data."},
+{q:"What is RAM?",a:"Temporary memory."},
+{q:"What is ROM?",a:"Permanent memory."},
+{q:"What is an algorithm?",a:"Step-by-step solution."},
+{q:"What is a compiler?",a:"Converts code to machine language."},
+{q:"What is a database?",a:"Organised collection of data."},
+{q:"What is an IP address?",a:"Unique network identifier."},
+{q:"What is cybersecurity?",a:"Protection against digital threats."},
+{q:"What is programming?",a:"Writing instructions for computers."}
+]
+
+};
+
+let currentSubject = "maths";
+let currentIndex = 0;
+
+function loadCard(){
+    const card = flashcards[currentSubject][currentIndex];
+
+    document.getElementById("question").textContent = card.q;
+    document.getElementById("answer").textContent = card.a;
+
+    document.getElementById("progress").textContent =
+        `Card ${currentIndex+1} of ${flashcards[currentSubject].length}`;
+
+    document.getElementById("flashcard").classList.remove("flipped");
+}
+
+function flipCard(){
+    document.getElementById("flashcard").classList.toggle("flipped");
+}
+
+function nextCard(){
+    currentIndex++;
+    if(currentIndex >= flashcards[currentSubject].length) currentIndex = 0;
+    loadCard();
+}
+
+function prevCard(){
+    currentIndex--;
+    if(currentIndex < 0) currentIndex = flashcards[currentSubject].length - 1;
+    loadCard();
+}
+
+function changeSubject(subject,e){
+    currentSubject = subject;
+    currentIndex = 0;
+
+    document.querySelectorAll(".tab")
+        .forEach(tab => tab.classList.remove("active"));
+
+    e.target.classList.add("active");
+
+    loadCard();
+}
+
+loadCard();
+
+/* TIMER */
+let timer;
+let timeLeft = 25 * 60;
+let isRunning = false;
+
+function updateDisplay(){
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+
+    document.getElementById("timerDisplay").textContent =
+        String(minutes).padStart(2,"0") + ":" +
+        String(seconds).padStart(2,"0");
+}
+
+function startTimer(){
+    if(isRunning) return;
+    isRunning = true;
+
+    timer = setInterval(()=>{
+        if(timeLeft > 0){
+            timeLeft--;
+            updateDisplay();
+        } else {
+            clearInterval(timer);
+            isRunning = false;
+            alert("🎉 Study session complete!");
+        }
+    },1000);
+}
+
+function pauseTimer(){
+    clearInterval(timer);
+    isRunning = false;
+}
+
+function resetTimer(){
+    clearInterval(timer);
+    isRunning = false;
+    timeLeft = 25 * 60;
+    updateDisplay();
+}
+
+function setTime(min){
+    clearInterval(timer);
+    isRunning = false;
+    timeLeft = min * 60;
+    updateDisplay();
+}
+
+/* TASKS */
+let tasks = JSON.parse(localStorage.getItem("studyTasks")) || [];
+
+function saveTasks(){
+    localStorage.setItem("studyTasks", JSON.stringify(tasks));
+}
+
+function renderTasks(){
+    const taskList = document.getElementById("taskList");
+    taskList.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+        const li = document.createElement("li");
+
+        if(task.completed) li.classList.add("completed");
+
+        li.innerHTML = `
+            <input type="checkbox" ${task.completed ? "checked" : ""}
+            onchange="toggleTask(${index})">
+
+            <span>${task.text}</span>
+
+            <button onclick="deleteTask(${index})">❌</button>
+        `;
+
+        taskList.appendChild(li);
+    });
+}
+
+function addTask(){
+    const input = document.getElementById("taskInput");
+    const text = input.value.trim();
+
+    if(text === "") return;
+
+    tasks.push({text:text, completed:false});
+
+    input.value = "";
+    saveTasks();
+    renderTasks();
+}
+
+function toggleTask(index){
+    tasks[index].completed = !tasks[index].completed;
+    saveTasks();
+    renderTasks();
+}
+
+function deleteTask(index){
+    tasks.splice(index,1);
+    saveTasks();
+    renderTasks();
+}
+
+renderTasks();
+updateDisplay();
+</script>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+window.addEventListener("resize", function() {
+    if (window.innerWidth > 768) {
+        document.getElementById("navLinks").classList.remove("show");
+    }
+});
+</script>
+
+</body>
+</html>
+

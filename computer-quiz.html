@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Computer Studies Quiz</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+
+
+</head>
+
+<body>
+
+<nav>
+    <a href="studytools.html">⬅ Back</a>
+</nav>
+
+<header>
+    <h1>Computer Studies Quiz</h1>
+    <p>Attempt all 5 questions</p>
+</header>
+
+<div class="quiz-container">
+
+    <div class="question">
+        <h3>1. Which of the following best describes the role of the CPU in a von Neumann architecture?</h3>
+
+        <label><input type="radio" name="q1" value="a"> a) It stores long-term data permanently</label>
+        <label><input type="radio" name="q1" value="b"> b) It executes instructions stored in memory using the fetch-decode-execute cycle</label>
+        <label><input type="radio" name="q1" value="c"> c) It manages external hardware only</label>
+        <label><input type="radio" name="q1" value="d"> d) It converts analog signals into digital signals</label>
+    </div>
+
+    <div class="question">
+        <h3>2. A system experiences frequent lag when running multiple applications. Which hardware upgrade would MOST improve multitasking performance?</h3>
+
+        <label><input type="radio" name="q2" value="a"> a) Increase CPU clock speed only</label>
+        <label><input type="radio" name="q2" value="b"> b) Upgrade RAM capacity</label>
+        <label><input type="radio" name="q2" value="c"> c) Replace monitor with higher resolution display</label>
+        <label><input type="radio" name="q2" value="d"> d) Increase keyboard response rate</label>
+    </div>
+
+    <div class="question">
+        <h3>3. What is a key advantage of using an interpreted language over a compiled language?</h3>
+
+        <label><input type="radio" name="q3" value="a"> a) Faster execution speed</label>
+        <label><input type="radio" name="q3" value="b"> b) Errors are detected only after full execution</label>
+        <label><input type="radio" name="q3" value="c"> c) Easier debugging and line-by-line execution</label>
+        <label><input type="radio" name="q3" value="d"> d) Requires no CPU resources</label>
+    </div>
+
+    <div class="question">
+        <h3>4. In networking, what is the primary function of a router?</h3>
+
+        <label><input type="radio" name="q4" value="a"> a) Convert digital data into analog signals</label>
+        <label><input type="radio" name="q4" value="b"> b) Connect devices within a single LAN only</label>
+        <label><input type="radio" name="q4" value="c"> c) Direct data packets between different networks using IP addresses</label>
+        <label><input type="radio" name="q4" value="d"> d) Store website data permanently</label>
+    </div>
+
+    <div class="question">
+        <h3>5. Which statement best explains why cache memory improves system performance?</h3>
+
+        <label><input type="radio" name="q5" value="a"> a) It has larger storage capacity than hard drives</label>
+        <label><input type="radio" name="q5" value="b"> b) It stores frequently used data closer to the CPU for faster access</label>
+        <label><input type="radio" name="q5" value="c"> c) It replaces the need for RAM entirely</label>
+        <label><input type="radio" name="q5" value="d"> d) It permanently stores all system files</label>
+    </div>
+
+    <button onclick="checkQuiz()">Submit Quiz</button>
+
+    <div class="result" id="resultBox"></div>
+
+</div>
+
+<button id="topBtn" onclick="topFunction()">↑</button>
+
+<script>
+
+function checkQuiz(){
+
+    let answers = {
+        q1: "c",
+        q2: "a",
+        q3: "b",
+        q4: "c",
+        q5: "d"
+    };
+
+    let score = 0;
+    let wrong = [];
+
+    for(let key in answers){
+
+        let selected =
+        document.querySelector('input[name="' + key + '"]:checked');
+
+        if(selected){
+
+            if(selected.value === answers[key]){
+                score++;
+            } else {
+                wrong.push(key.toUpperCase());
+            }
+
+        } else {
+            wrong.push(key.toUpperCase());
+        }
+    }
+
+    let resultBox =
+    document.getElementById("resultBox");
+
+    resultBox.style.display = "block";
+
+    resultBox.innerHTML =
+    "<h2>Your Score: " + score + "/5</h2>" +
+    "<p>Incorrect Questions: " +
+    (wrong.length ? wrong.join(", ") : "None") +
+    "</p>";
+}
+
+let topBtn = document.getElementById("topBtn");
+
+window.onscroll = function() {
+
+    if (document.documentElement.scrollTop > 100) {
+        topBtn.style.display = "block";
+    } else {
+        topBtn.style.display = "none";
+    }
+};
+
+function topFunction() {
+    document.documentElement.scrollTop = 0;
+}
+
+</script>
+
+</body>
+</html>

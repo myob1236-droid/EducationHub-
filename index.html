@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+    window.onload = function () {
+
+        let slides = document.getElementsByClassName("slide");
+        let index = 0;
+
+        function showNext() {
+            slides[index].classList.remove("active");
+            index = (index + 1) % slides.length;
+            slides[index].classList.add("active");
+        }
+
+        setInterval(showNext, 3000);
+    };
+    </script>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <div class="nav-links" id="navLinks">
+        <a href="index.html" onclick="toggleMenu()">Home</a>
+        <a href="subjects.html" onclick="toggleMenu()">Subjects</a>
+        <a href="studytools.html" onclick="toggleMenu()">Study Tools</a>
+        <a href="community.html" onclick="toggleMenu()">Community</a>
+        <a href="about.html" onclick="toggleMenu()">About Us</a>
+    </div>
+
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+
+    <div class="carousel">
+        <img src="images/02.jpg" class="slide active">
+        <img src="images/03.jpg" class="slide">
+        <img src="images/04.avif" class="slide">
+    </div>
+
+    <div class="hero-content">
+        <h1>Learn Smart. Grow Strong.</h1>
+        <p>Your all-in-one Year 13 Fiji Student Learning Hub</p>
+
+        <button onclick="window.location.href='subjects.html'">
+            Start Learning
+        </button>
+    </div>
+
+</header>
+
+<!-- ABOUT -->
+<section class="card">
+
+    <h2>📘 About This Hub</h2>
+
+    <p>
+        The Student Hub is designed to support Year 13 students in Fiji with structured
+        learning materials, past exam papers, revision notes, and study tools.
+    </p>
+
+</section>
+
+<!-- FEATURES GRID -->
+<section>
+
+    <h2>✨ What You Will Find Here</h2>
+
+    <div class="card-grid">
+
+        <div class="info-card">
+            <h3>📚 Subjects</h3>
+            <p>Maths, English, Physics, Computer Studies, Technical Drawing</p>
+        </div>
+
+        <div class="info-card">
+            <h3>📝 Past Papers</h3>
+            <p>Practice real exam questions and improve faster</p>
+        </div>
+
+        <div class="info-card">
+            <h3>🧠 Revision Tools</h3>
+            <p>Notes, planners, flashcards and study guides</p>
+        </div>
+
+        <div class="info-card">
+            <h3>🚀 Exam Tips</h3>
+            <p>Strategies to boost performance in exams</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURED -->
+<section class="card">
+
+    <h2>⭐ Featured Resource</h2>
+
+    <h3>🔥 Study Planner</h3>
+
+    <p>
+        Stay organised and improve your revision efficiency with our structured study planner
+        designed specifically for Year 13 exam preparation.
+    </p>
+
+    <button onclick="window.location.href='studytools.html'">
+        Open Study Tools
+    </button>
+
+</section>
+
+<!-- INFO GRID -->
+<section>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <h2>📚 Subjects Covered</h2>
+            <p>Mathematics, English, Physics, Computer Studies, Technical Drawing.</p>
+        </div>
+
+        <div class="card">
+            <h2>🚀 Student Motivation</h2>
+            <p>
+                Success comes from consistency, discipline, and daily practice.
+                Use this hub regularly to improve your results.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TOP BUTTON -->
+<button id="topBtn" onclick="topFunction()">↑</button>
+
+<script>
+let topBtn = document.getElementById("topBtn");
+
+window.onscroll = function() {
+    if (document.documentElement.scrollTop > 100) {
+        topBtn.style.display = "block";
+    } else {
+        topBtn.style.display = "none";
+    }
+};
+
+function topFunction() {
+    document.documentElement.scrollTop = 0;
+}
+</script>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+window.addEventListener("resize", function() {
+    if (window.innerWidth > 768) {
+        document.getElementById("navLinks").classList.remove("show");
+    }
+});
+</script>
+
+</body>
+</html>

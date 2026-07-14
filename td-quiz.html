@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Technical Drawing Quiz</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+    <a href="studytools.html">⬅ Back</a>
+</nav>
+
+<header>
+    <h1>Technical Drawing Quiz</h1>
+    <p>Attempt all 5 questions</p>
+</header>
+<div class="quiz-container">
+
+    <div class="question">
+        <h3>1. What is the main purpose of orthographic projection in technical drawing?</h3>
+
+        <label><input type="radio" name="q1" value="a"> a) To show a 3D object in a realistic shaded view</label>
+        <label><input type="radio" name="q1" value="b"> b) To represent a 3D object using multiple 2D views accurately</label>
+        <label><input type="radio" name="q1" value="c"> c) To add colour and texture to drawings</label>
+        <label><input type="radio" name="q1" value="d"> d) To reduce drawing time only</label>
+    </div>
+
+    <div class="question">
+        <h3>2. In first-angle projection, where is the right side view placed?</h3>
+
+        <label><input type="radio" name="q2" value="a"> a) To the right of the front view</label>
+        <label><input type="radio" name="q2" value="b"> b) Above the front view</label>
+        <label><input type="radio" name="q2" value="c"> c) To the left of the front view</label>
+        <label><input type="radio" name="q2" value="d"> d) Below the front view</label>
+    </div>
+
+    <div class="question">
+        <h3>3. What is the main function of dimensioning in technical drawing?</h3>
+
+        <label><input type="radio" name="q3" value="a"> a) To decorate the drawing</label>
+        <label><input type="radio" name="q3" value="b"> b) To indicate measurements and sizes clearly</label>
+        <label><input type="radio" name="q3" value="c"> c) To make drawings harder to read</label>
+        <label><input type="radio" name="q3" value="d"> d) To replace projection methods</label>
+    </div>
+
+    <div class="question">
+        <h3>4. Which drawing instrument is BEST for drawing accurate circles?</h3>
+
+        <label><input type="radio" name="q4" value="a"> a) Set square</label>
+        <label><input type="radio" name="q4" value="b"> b) Protractor</label>
+        <label><input type="radio" name="q4" value="c"> c) Compass</label>
+        <label><input type="radio" name="q4" value="d"> d) T-square</label>
+    </div>
+
+    <div class="question">
+        <h3>5. What does scale 1:50 mean in technical drawing?</h3>
+
+        <label><input type="radio" name="q5" value="a"> a) The drawing is 50 times larger than the object</label>
+        <label><input type="radio" name="q5" value="b"> b) The drawing is 50 times smaller than the object</label>
+        <label><input type="radio" name="q5" value="c"> c) The object is drawn at full size</label>
+        <label><input type="radio" name="q5" value="d"> d) The scale is not important</label>
+    </div>
+
+    <button onclick="checkQuiz()">Submit Quiz</button>
+
+    <div class="result" id="resultBox"></div>
+
+</div>
+
+<button id="topBtn" onclick="topFunction()">↑</button>
+
+<script>
+
+function checkQuiz(){
+
+    let answers = {
+        q1: "b",
+        q2: "a",
+        q3: "c",
+        q4: "b",
+        q5: "a"
+    };
+
+    let score = 0;
+    let wrong = [];
+
+    for(let key in answers){
+
+        let selected =
+        document.querySelector('input[name="' + key + '"]:checked');
+
+        if(selected){
+
+            if(selected.value === answers[key]){
+                score++;
+            } else {
+                wrong.push(key.toUpperCase());
+            }
+
+        } else {
+            wrong.push(key.toUpperCase());
+        }
+    }
+
+    let resultBox =
+    document.getElementById("resultBox");
+
+    resultBox.style.display = "block";
+
+    resultBox.innerHTML =
+    "<h2>Your Score: " + score + "/5</h2>" +
+    "<p>Incorrect Questions: " +
+    (wrong.length ? wrong.join(", ") : "None") +
+    "</p>";
+}
+
+let topBtn = document.getElementById("topBtn");
+
+window.onscroll = function() {
+
+    if (document.documentElement.scrollTop > 100) {
+        topBtn.style.display = "block";
+    } else {
+        topBtn.style.display = "none";
+    }
+};
+
+function topFunction() {
+    document.documentElement.scrollTop = 0;
+}
+
+</script>
+
+</body>
+</html>
